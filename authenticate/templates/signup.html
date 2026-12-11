@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Bootstrap 5 Login</title>
+ {% load django_bootstrap5 %}
+ {% bootstrap_css %}
+ {% bootstrap_javascript %}
+</head>
+<body>
+ <div class="container d-flex justify-content-center align-items-center vh-100">
+   <div class="card p-4 shadow-lg" style="width: 25rem;">
+     <h3 class="text-center mb-4">Signup</h3>
+     <form method="POST">
+
+        {% csrf_token %}
+       <!-- Email Input -->
+        <div class="mb-3">
+         <label for="Username" class="form-label">Username</label>
+         <input type="text" class="form-control" id="Username" name="Username" required>
+       </div>
+       <div class="mb-3">
+         <label for="Password" class="form-label">Password</label>
+         <input type="text" class="form-control" id="Password" name="Password" required>
+       </div>
+       <!-- Password Input -->
+       <div class="mb-3">
+         <label for="Email" class="form-label">Email</label>
+         <input type="Email" class="form-control" id="Email" name="Email" required>
+       </div>
+        <div class="mb-3">
+         <label for="Firstname" class="form-label">Firstname</label>
+         <input type="Firstname" class="form-control" id="Firstname" name="Firstname" required>
+       </div>
+        <div class="mb-3">
+         <label for="Lastname" class="form-label">Lastname</label>
+         <input type="Lastname" class="form-control" id="Lastname" name="Lastname" required>
+       </div>
+        <div class="mb-3">
+         <label for="Age" class="form-label">Age</label>
+         <input type="Age" class="form-control" id="Age" name="Age" required>
+       </div>
+       <button type="submit">signup</button>
+      
+     </form>
+     <!-- Additional Links -->
+     <div class="text-center mt-3">
+       <a href="#" class="text-decoration-none">Forgot password?</a><br>
+       <span>Don't have an account? <a href="#" class="text-decoration-none">Register</a></span>
+     </div>
+   </div>
+ </div>
+ <!-- Bootstrap JS -->
+
+</body>
+</html>

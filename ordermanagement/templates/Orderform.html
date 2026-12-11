@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<form action="" method="POST">
+  {% csrf_token %}
+  {{ orderf }}
+  <button type="submit">addorder</button>
+</form>
+
+{% endblock %}

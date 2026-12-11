@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<table>
+  <tr>
+    <th>Customer Name</th>
+    <th>Order Year</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+
+  <tr>
+    <td>{{i.customer_name}}</td>
+    <td>{{i.orderyear}}</td>
+
+    <td>
+      <a href="{% url  'updatecustomer' i.id %}">
+        <button>Update</button>
+      </a>
+    </td>
+
+    <td>
+      <a href="{% url  'deletecustomer' i.id %}">
+        <button>Delete</button>
+      </a>
+    </td>
+  </tr>
+  {% endfor %}
+
+</table>
+
+{% endblock %}

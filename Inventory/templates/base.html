@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  {% load static %}
+{% load django_bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+<style>
+  table,tr,th,td{
+    padding: 10px;
+    border:1px solid rgb(255, 0, 140);
+  }
+</style>
+<link rel="stylesheet" href="{% static 'css/product.css' %}">
+</head>
+<body>
+  {% include 'Navbar.html' %}
+
+{% block content %}
+{% endblock %}
+
+<footer>
+  <pre>cadd cae computers
+    dindigul.
+  </pre>
+</footer>  
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<table>
+  <tr>
+    <th>Customer_reference</th>
+    <th>productreference</th>
+    <th>ordernumber</th>
+    <th>orderdate</th>
+    <th>product image</th>
+    <th>quantity</th>
+    <th>amouunt</th>
+    <th>gstamount</th>
+    <th>billamount</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+
+  {% for i in showorder %}
+  <tr>
+    <td>{{i.customer_reference}}</td>
+    <td>{{i.product_reference}}</td>
+    <td>{{i.order_number}}</td>
+    <td>{{i.order_date}}</td>
+     <td>
+    {% if i.product_reference.image %}
+        <img src="{{ i.product_reference.image.url }}"
+             alt="Product Image"
+             width="100"
+             height="100">
+    {% else %}
+        No Image Available
+    {% endif %}
+    </td>
+    <td>{{i.quantity}}</td>
+    <td>{{i.amount}}</td>
+    <td>{{i.gstamount}}</td>
+        <td>{{i.billamount}}</td>
+
+    <td>
+      <a href="{% url 'updateorder' i.id %}">
+        <button>Update</button>
+      </a>
+    </td>
+
+    <td>
+      <a href="{% url 'deleteorder' i.id %}">
+        <button>Delete</button>
+      </a>
+    </td>
+  </tr>
+  {% endfor %}
+
+</table>
+
+{% endblock %}

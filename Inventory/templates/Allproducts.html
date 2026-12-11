@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<h1>All products details</h1>
+<img src="{% static 'assert/murugan.webp' %}" alt="no image"width="200">
+
+<table>
+  <tr>
+    <th>ProductName</th>
+    <th>Productcode</th>
+    <th>Price</th>
+    <th>Gst</th>
+    <th>Image</th>
+    <th>update</th>
+    <th>Delete</th>
+  </tr>
+  {% for i in showproduct %}
+  <tr>
+    <td>{{i.productname}}</td>
+    <td>{{i.productcode}}</td>
+    <td>{{i.price}}</td>
+    <td>{{i.gst}}</td>
+    <td>
+    {% if i.image %}
+        <img src="{{ i.image.url }}"
+             alt="Product Image"
+             width="100"
+             height="100">
+    {% else %}
+        No Image Available
+    {% endif %}
+    </td>
+<td>
+      <a href="{% url  'updateproduct' i.id %}">
+        <button>update</button>
+      </a>
+    </td>
+    <td>
+      <a href=" {% url  'deleteproduct' i.id %}">
+        <button>delete</button>
+      </a>
+    </td>
+   
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}
