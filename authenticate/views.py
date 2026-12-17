@@ -2,13 +2,29 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
-from django.contrib.auth import authenticate, login, logout
 from rest_framework import status
+
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
+from django.views.decorators.csrf import ensure_csrf_cookie
+from django.http import JsonResponse
+from django.utils.decorators import method_decorator
+
+from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect
+from django.middleware.csrf import get_token
+
+
 
 from .models import *
 from .serializers import *
 
+
+# CSRF Token
+@ensure_csrf_cookie
+def csrf(request):
+    return JsonResponse({
+        "csrfToken": get_token(request)
+    })
 
 # User Registration
 class UserView(APIView):
@@ -36,8 +52,8 @@ class UserView(APIView):
         )
 
 
-
 # User Login
+@method_decorator(ensure_csrf_cookie, name='dispatch')
 class userloginview(APIView):
 
     permission_classes = [AllowAny]
@@ -56,13 +72,11 @@ class userloginview(APIView):
 
         if user is not None:
 
-            # Check Admin or Customer Role
             if user.is_staff or user.is_superuser:
                 user_role = 'admin'
             else:
                 user_role = 'customer'
 
-            # Validate selected role
             if role != user_role:
                 return Response(
                     {
@@ -71,16 +85,16 @@ class userloginview(APIView):
                     status=status.HTTP_403_FORBIDDEN
                 )
 
-            # Login user
             login(request, user)
 
-            return Response({
-
-                "message": "Login successful",
-                "username": user.username,
-                "role": user_role
-
-            }, status=status.HTTP_200_OK)
+            return Response(
+                {
+                    "message": "Login successful",
+                    "username": user.username,
+                    "role": user_role
+                },
+                status=status.HTTP_200_OK
+            )
 
         return Response(
             {
@@ -88,7 +102,6 @@ class userloginview(APIView):
             },
             status=status.HTTP_401_UNAUTHORIZED
         )
-
 
 
 # User Logout
