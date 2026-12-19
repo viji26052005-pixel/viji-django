@@ -297,7 +297,7 @@ CORS_ALLOWED_ORIGINS = [
 
     'http://127.0.0.1:5173',
 
-    'https://vijiproject-iwl6.vercel.app',
+    'https://vijiproject-one.vercel.app',
 
 ]
 
@@ -314,7 +314,7 @@ CSRF_TRUSTED_ORIGINS = [
 
     'http://127.0.0.1:5173',
 
-    'https://vijiproject-iwl6.vercel.app',
+    'https://vijiproject-one.vercel.app',
 
     'https://viji-django-latest.onrender.com',
 
