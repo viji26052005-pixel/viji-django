@@ -1,34 +1,36 @@
-
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.authentication import SessionAuthentication
 from rest_framework import status
 
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
-from django.views.decorators.csrf import ensure_csrf_cookie
+
+from django.views.decorators.csrf import (
+    ensure_csrf_cookie,
+    csrf_protect
+)
+
 from django.http import JsonResponse
 from django.utils.decorators import method_decorator
-
-from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect
 from django.middleware.csrf import get_token
 
 
-
-from .models import *
-from .serializers import *
-
-
-# CSRF Token
+# CSRF Token API
 @ensure_csrf_cookie
 def csrf(request):
+
     return JsonResponse({
         "csrfToken": get_token(request)
     })
 
+
 # User Registration
+@method_decorator(csrf_protect, name='dispatch')
 class UserView(APIView):
 
+    authentication_classes = []
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -36,26 +38,42 @@ class UserView(APIView):
         username = request.data.get('username')
         password = request.data.get('password')
 
-        if User.objects.filter(username=username).exists():
+        if not username or not password:
+
             return Response(
-                {"message": "Username already exists"},
+                {
+                    "message": "Username and password are required"
+                },
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        new_user = User(username=username)
-        new_user.set_password(password)
-        new_user.save()
+        if User.objects.filter(username=username).exists():
+
+            return Response(
+                {
+                    "message": "Username already exists"
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        new_user = User.objects.create_user(
+            username=username,
+            password=password
+        )
 
         return Response(
-            {"message": "New user created successfully"},
+            {
+                "message": "New user created successfully"
+            },
             status=status.HTTP_201_CREATED
         )
 
 
 # User Login
-@method_decorator(ensure_csrf_cookie, name='dispatch')
+@method_decorator(csrf_protect, name='dispatch')
 class userloginview(APIView):
 
+    authentication_classes = []
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -63,6 +81,15 @@ class userloginview(APIView):
         username = request.data.get('username')
         password = request.data.get('password')
         role = request.data.get('role')
+
+        if not username or not password or not role:
+
+            return Response(
+                {
+                    "message": "All fields are required"
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
         user = authenticate(
             request,
@@ -78,6 +105,7 @@ class userloginview(APIView):
                 user_role = 'customer'
 
             if role != user_role:
+
                 return Response(
                     {
                         "message": "You are not authorized for this role"
@@ -105,12 +133,19 @@ class userloginview(APIView):
 
 
 # User Logout
+@method_decorator(csrf_protect, name='dispatch')
 class userlogoutview(APIView):
+
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def post(self, request):
 
         logout(request)
 
-        return Response({
-            "message": "Logout successful"
-        })
+        return Response(
+            {
+                "message": "Logout successful"
+            },
+            status=status.HTTP_200_OK
+        )

@@ -1,20 +1,36 @@
-
 from django.urls import path
-from .views import userloginview, UserView, csrf
 
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView
+from .views import (
+    csrf,
+    UserView,
+    userloginview,
+    userlogoutview
 )
 
 urlpatterns = [
-    path('csrf/', csrf, name='csrf'),
 
-    path('login/', userloginview.as_view(), name='login'),
+    path(
+        'csrf/',
+        csrf,
+        name='csrf'
+    ),
 
-    path('signup/', UserView.as_view(), name='signup'),
+    path(
+        'register/',
+        UserView.as_view(),
+        name='register'
+    ),
 
-    path('token/', TokenObtainPairView.as_view(), name='token'),
+    path(
+        'login/',
+        userloginview.as_view(),
+        name='login'
+    ),
 
-    path('refresh/', TokenRefreshView.as_view(), name='refresh'),
+    path(
+        'logout/',
+        userlogoutview.as_view(),
+        name='logout'
+    ),
+
 ]
