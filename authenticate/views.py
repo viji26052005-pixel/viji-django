@@ -5,8 +5,10 @@ from rest_framework.authentication import SessionAuthentication
 from rest_framework import status
 
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.models import User
+# from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 
+User = get_user_model()
 from django.views.decorators.csrf import (
     ensure_csrf_cookie,
     csrf_protect
