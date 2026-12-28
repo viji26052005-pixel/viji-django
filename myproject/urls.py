@@ -36,8 +36,9 @@ from django.urls import path, include
 from django.conf.urls.static import static
 from django.conf import settings
 
-urlpatterns = [
+from Inventory.views import csrf_token_view
 
+urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('Inventory/', include('Inventory.urls')),
@@ -46,6 +47,8 @@ urlpatterns = [
 
     path('', include('authenticate.urls')),
 
+    # CSRF TOKEN API
+    path('csrf/', csrf_token_view, name='csrf'),
 ]
 
 urlpatterns += static(

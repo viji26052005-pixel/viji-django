@@ -21,15 +21,13 @@
 
 # MODEL VIEWSET
 
-from django.urls import path,include
+from django.urls import path, include
 from .router import Product_router
-from .views import *
+from .views import Productview, chatbot
 
-urlpatterns=[
-    path('api/',include (Product_router.urls)),
-     path('chatbot/', chatbot, name='chatbot'),
-    
-      
+urlpatterns = [
+    path('api/', include(Product_router.urls)),
+    path('chatbot/', chatbot, name='chatbot'),
 ]
 
 # generics urls
