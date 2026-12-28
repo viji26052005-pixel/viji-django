@@ -360,14 +360,10 @@
 
 # DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-"""
-Django settings for myproject project.
-"""
-
 from pathlib import Path
 import os
-import dj_database_url
 
+import dj_database_url
 from decouple import config
 from dotenv import load_dotenv
 
@@ -379,8 +375,6 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / '.env')
-
-NAME = config('name', default='Guest')
 
 
 # ==========================================
@@ -568,6 +562,11 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+
+# ==========================================
+# STORAGE SETTINGS
+# ==========================================
 
 STORAGES = {
     'default': {
