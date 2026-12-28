@@ -371,6 +371,7 @@ import dj_database_url
 from decouple import config
 from dotenv import load_dotenv
 
+
 # ==========================================
 # BASE DIRECTORY
 # ==========================================
@@ -409,7 +410,6 @@ ALLOWED_HOSTS = [
 # ==========================================
 
 INSTALLED_APPS = [
-
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -427,7 +427,6 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
 
     'corsheaders',
-
 ]
 
 
@@ -436,7 +435,6 @@ INSTALLED_APPS = [
 # ==========================================
 
 MIDDLEWARE = [
-
     'django.middleware.security.SecurityMiddleware',
 
     'corsheaders.middleware.CorsMiddleware',
@@ -446,7 +444,7 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
 
     'django.middleware.common.CommonMiddleware',
-    
+
     'django.middleware.csrf.CsrfViewMiddleware',
 
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -454,7 +452,6 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
 
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-
 ]
 
 
@@ -470,7 +467,6 @@ ROOT_URLCONF = 'myproject.urls'
 # ==========================================
 
 TEMPLATES = [
-
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
 
@@ -479,23 +475,14 @@ TEMPLATES = [
         'APP_DIRS': True,
 
         'OPTIONS': {
-
             'context_processors': [
-
                 'django.template.context_processors.debug',
-
                 'django.template.context_processors.request',
-
                 'django.contrib.auth.context_processors.auth',
-
                 'django.contrib.messages.context_processors.messages',
-
             ],
-
         },
-
     },
-
 ]
 
 
@@ -513,34 +500,23 @@ WSGI_APPLICATION = 'myproject.wsgi.application'
 if os.environ.get('DATABASE_URL'):
 
     DATABASES = {
-
         'default': dj_database_url.config(
             conn_max_age=600,
             ssl_require=True
         )
-
     }
 
 else:
 
     DATABASES = {
-
         'default': {
-
             'ENGINE': 'django.db.backends.mysql',
-
             'NAME': 'django',
-
             'USER': 'root',
-
             'PASSWORD': 'root',
-
             'HOST': 'localhost',
-
             'PORT': '3307',
-
         }
-
     }
 
 
@@ -549,27 +525,22 @@ else:
 # ==========================================
 
 AUTH_PASSWORD_VALIDATORS = [
-
     {
         'NAME':
         'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
     },
-
     {
         'NAME':
         'django.contrib.auth.password_validation.MinimumLengthValidator',
     },
-
     {
         'NAME':
         'django.contrib.auth.password_validation.CommonPasswordValidator',
     },
-
     {
         'NAME':
         'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
-
 ]
 
 
@@ -598,23 +569,14 @@ STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
-
 STORAGES = {
-
-    "default": {
-
-        "BACKEND":
-        "django.core.files.storage.FileSystemStorage",
-
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
     },
 
-    "staticfiles": {
-
-        "BACKEND":
-        "whitenoise.storage.CompressedManifestStaticFilesStorage",
-
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
-
 }
 
 
@@ -632,19 +594,13 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # ==========================================
 
 REST_FRAMEWORK = {
-
     'DEFAULT_AUTHENTICATION_CLASSES': [
-
         'rest_framework.authentication.SessionAuthentication',
-
     ],
 
     'DEFAULT_PERMISSION_CLASSES': [
-
         'rest_framework.permissions.IsAuthenticated',
-
     ],
-
 }
 
 
@@ -653,16 +609,29 @@ REST_FRAMEWORK = {
 # ==========================================
 
 CORS_ALLOWED_ORIGINS = [
-
     'http://localhost:5173',
-
     'http://127.0.0.1:5173',
-
     'https://vijiproject-one.vercel.app',
-
 ]
 
 CORS_ALLOW_CREDENTIALS = True
+
+
+# ==========================================
+# CSRF SETTINGS
+# ==========================================
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://vijiproject-one.vercel.app',
+]
+
+CSRF_COOKIE_NAME = 'csrftoken'
+
+CSRF_COOKIE_HTTPONLY = False
+
+CSRF_COOKIE_SAMESITE = 'None' if not DEBUG else 'Lax'
+
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # ==========================================
@@ -673,7 +642,7 @@ SESSION_COOKIE_NAME = 'sessionid'
 
 SESSION_COOKIE_HTTPONLY = True
 
-SESSION_COOKIE_SAMESITE = 'None'
+SESSION_COOKIE_SAMESITE = 'None' if not DEBUG else 'Lax'
 
 SESSION_COOKIE_SECURE = not DEBUG
 
@@ -690,6 +659,3 @@ AUTH_USER_MODEL = 'authenticate.User'
 # ==========================================
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-CSRF_TRUSTED_ORIGINS = [
-    "https://vijiproject-one.vercel.app",
-]
